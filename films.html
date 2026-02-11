@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Choose from our premium window tint films - Carbon, Ceramic options for automotive, residential and commercial applications.">
+    <title>Film Selection | Auto Tint Anywhere</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/common.css">
+    <style>
+        /* FILM SELECTION PAGE SPECIFIC STYLES */
+        
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            padding: 5rem 1rem 4rem;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('images/car5.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--white);
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .page-header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            animation: slideUp 0.8s ease;
+        }
+        
+        .page-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        /* Film Selection */
+        .film-selection {
+            padding: 0 1rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .film-categories {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+        
+        .film-category {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .film-category-header {
+            background: linear-gradient(135deg, var(--black) 0%, #333 100%);
+            color: var(--white);
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .film-category-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('images/pattern.png');
+            opacity: 0.1;
+        }
+        
+        .film-category-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+        
+        .film-category-header .icon {
+            font-size: 2.5rem;
+            color: var(--red);
+            margin-bottom: 1rem;
+        }
+        
+        .film-category-content {
+            padding: 2.5rem;
+        }
+        
+        .film-option {
+            margin-bottom: 3rem;
+        }
+        
+        .film-option h3 {
+            font-size: 1.6rem;
+            color: var(--black);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--red);
+        }
+        
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .comparison-table th, 
+        .comparison-table td {
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .comparison-table th {
+            background-color: var(--black);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .comparison-table tr:hover {
+            background-color: rgba(231, 76, 60, 0.05);
+        }
+        
+        .highlight {
+            color: var(--red);
+            font-weight: bold;
+        }
+        
+        /* Pricing Cards */
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--red);
+            transition: var(--transition);
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .pricing-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--black);
+        }
+        
+        .price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--red);
+            margin-bottom: 1rem;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .pricing-features li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-left: 1.8rem;
+            color: var(--gray);
+        }
+        
+        .pricing-features li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--red);
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Benefits List */
+        .benefits-list {
+            columns: 2;
+            column-gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .benefits-list li {
+            margin-bottom: 1rem;
+            position: relative;
+            padding-left: 2rem;
+            break-inside: avoid;
+            color: var(--gray);
+        }
+        
+        .benefits-list li::before {
+            content: '\f058';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--red);
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+        }
+        
+        /* Image Gallery */
+        .film-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .film-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+            aspect-ratio: 4/3;
+        }
+        
+        .film-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .film-image:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Advisory Box */
+        .advisory-box {
+            background: linear-gradient(135deg, rgba(231, 76, 60, 0.1) 0%, rgba(231, 76, 60, 0.05) 100%);
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--red);
+            margin: 2.5rem 0;
+        }
+        
+        .advisory-box h4 {
+            color: var(--red);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .advisory-box ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }
+        
+        .advisory-box li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.8rem;
+            position: relative;
+            color: var(--gray);
+        }
+        
+        .advisory-box li::before {
+            content: '•';
+            color: var(--red);
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+            top: -3px;
+        }
+        
+        /* CTA Section */
+        .film-cta {
+            background: linear-gradient(135deg, var(--black) 0%, #333 100%);
+            color: var(--white);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-radius: 15px;
+            margin-top: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .film-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('images/pattern.png');
+            opacity: 0.1;
+        }
+        
+        .film-cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .film-cta h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .page-header {
+                background-attachment: scroll;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 4rem 1rem 3rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .benefits-list {
+                columns: 1;
+            }
+            
+            .film-images {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+            
+            .film-category-content {
+                padding: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .pricing-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison-table {
+                font-size: 0.9rem;
+            }
+            
+            .comparison-table th, 
+            .comparison-table td {
+                padding: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Warranty Banner -->
+    <div class="warranty-banner">
+        <i class="fas fa-shield-alt"></i> LIFETIME WARRANTY ON ALL TINT JOBS
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="logo">
+            <a href="index.html"><img src="images/logo.png" alt="Auto Tint Anywhere"></a>
+        </div>
+        
+        <button class="menu-toggle" aria-label="Toggle menu">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="films.html" class="active">Film Selection</a></li>
+                <li><a href="schedule.html">Schedule</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="page-header-content">
+                <h1>Our Film Selection</h1>
+                <p>Premium quality films for all your automotive needs. Choose from our range of Tint-X films.</p>
+            </div>
+        </section>
+
+        <section class="film-selection">
+            <div class="film-categories">
+                <!-- Automotive Films -->
+                <div class="film-category">
+                    <div class="film-category-header">
+                        <div class="icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <h2>Automotive Window Tinting</h2>
+                    </div>
+                    
+                    <div class="film-category-content">
+                        <!-- Logo Display -->
+                        <div style="text-align: center; margin-bottom: 2rem;">
+                            <img src="images/logo.png" alt="Auto Tint Anywhere" style="height: 60px;">
+                        </div>
+                        
+                        <!-- Film Images -->
+                        <div class="film-images">
+                            <div class="film-image">
+                                <img src="images/car3.jpg" alt="5% Tint Example">
+                            </div>
+                            <div class="film-image">
+                                <img src="images/car7.jpg" alt="20% Tint Example">
+                            </div>
+                            <div class="film-image">
+                                <img src="images/car12.jpg" alt="35% Tint Example">
+                            </div>
+                            <div class="film-image">
+                                <img src="images/car18.jpg" alt="50% Tint Example">
+                            </div>
+                        </div>
+                        
+                        <div class="film-option">
+                            <h3>Tint-X Carbon & Ceramic Films</h3>
+                            <p>High performance films that block up to 99% of UV rays while maintaining excellent visibility and style.</p>
+                            
+                            <h4>Film Comparison</h4>
+                            <table class="comparison-table">
+                                <tr>
+                                    <th>Feature</th>
+                                    <th>Carbon Film</th>
+                                    <th>Ceramic Film</th>
+                                </tr>
+                                <tr>
+                                    <td>Heat Rejection</td>
+                                    <td>Up to 40%</td>
+                                    <td><strong>70-80%</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>UV Protection</td>
+                                    <td>99%</td>
+                                    <td>99%</td>
+                                </tr>
+                                <tr>
+                                    <td>Glare Reduction</td>
+                                    <td>Good</td>
+                                    <td>Excellent</td>
+                                </tr>
+                                <tr>
+                                    <td>Price (Full Car)</td>
+                                    <td class="highlight">$200</td>
+                                    <td class="highlight">$400</td>
+                                </tr>
+                            </table>
+                            
+                            <h4>Available Shades - All Same Price</h4>
+                            <div class="pricing-cards">
+                                <div class="pricing-card">
+                                    <h4>5% Tint</h4>
+                                    <div class="price">Limo Tint</div>
+                                    <ul class="pricing-features">
+                                        <li>Maximum privacy</li>
+                                        <li>Great heat rejection</li>
+                                        <li>Darkest option</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="pricing-card">
+                                    <h4>20% Tint</h4>
+                                    <div class="price">Somewhat Dark</div>
+                                    <ul class="pricing-features">
+                                        <li>Good visibility</li>
+                                        <li>Popular choice</li>
+                                        <li>Balanced privacy</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="pricing-card">
+                                    <h4>35% Tint</h4>
+                                    <div class="price">Light Tint</div>
+                                    <ul class="pricing-features">
+                                        <li><strong>Legal limit in MO/KS</strong></li>
+                                        <li>Subtle shading</li>
+                                        <li>Good heat rejection</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="pricing-card">
+                                    <h4>50% Tint</h4>
+                                    <div class="price">Super Light</div>
+                                    <ul class="pricing-features">
+                                        <li>Lightest option</li>
+                                        <li>Maximum visibility</li>
+                                        <li>UV protection</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <h4>Key Benefits</h4>
+                            <ul class="benefits-list">
+                                <li>Reduces interior fading</li>
+                                <li>Blocks harmful UV rays</li>
+                                <li>Increased privacy</li>
+                                <li>Improved comfort</li>
+                                <li>Enhanced appearance</li>
+                                <li>Reduced glare</li>
+                                <li>Cooler interior</li>
+                                <li>Lifetime warranty</li>
+                            </ul>
+                            
+                            <h4>Automotive Pricing</h4>
+                            <table class="comparison-table">
+                                <tr>
+                                    <th>Service</th>
+                                    <th>Carbon Film</th>
+                                    <th>Ceramic Film</th>
+                                    <th>Time Required</th>
+                                </tr>
+                                <tr>
+                                    <td>Front 2 windows</td>
+                                    <td>$80</td>
+                                    <td>$160</td>
+                                    <td>1 hour</td>
+                                </tr>
+                                <tr>
+                                    <td>Full car (4 doors + back glass)</td>
+                                    <td>$200</td>
+                                    <td>$400</td>
+                                    <td>2 hours</td>
+                                </tr>
+                                <tr>
+                                    <td>SUV/Truck</td>
+                                    <td>$250</td>
+                                    <td>$500</td>
+                                    <td>2-3 hours</td>
+                                </tr>
+                                <tr>
+                                    <td>Windshield</td>
+                                    <td>$150</td>
+                                    <td>$300</td>
+                                    <td>1 hour</td>
+                                </tr>
+                                <tr>
+                                    <td>Brow/Strip</td>
+                                    <td>$40</td>
+                                    <td>$80</td>
+                                    <td>30 minutes</td>
+                                </tr>
+                            </table>
+                            
+                            <div class="advisory-box">
+                                <h4><i class="fas fa-exclamation-circle"></i> Important Information</h4>
+                                <ul>
+                                    <li><strong>Quarter Windows:</strong> Each set of quarter windows is $25 extra</li>
+                                    <li><strong>Ceramic Films:</strong> Double the price of carbon films</li>
+                                    <li><strong>Tint Removal:</strong> Stripping old tint costs the same as applying new tint</li>
+                                    <li><strong>Same Price:</strong> All tint percentages (5%, 20%, 35%, 50%) cost the same</li>
+                                    <li><strong>Legal Limit:</strong> 35% is the legal limit for front windows in MO/KS</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Residential/Commercial Films -->
+                <div class="film-category">
+                    <div class="film-category-header">
+                        <div class="icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h2>Residential & Commercial Tinting</h2>
+                    </div>
+                    
+                    <div class="film-category-content">
+                        <div class="film-option">
+                            <h3>Suntek Window Films</h3>
+                            <p>Professional grade films for homes and businesses that reduce heat and glare while protecting interiors from UV damage.</p>
+                            
+                            <h4>Available Options</h4>
+                            <div class="pricing-cards">
+                                <div class="pricing-card">
+                                    <h4>Silver Films</h4>
+                                    <div class="price">$10-18/sqft</div>
+                                    <ul class="pricing-features">
+                                        <li>Modern reflective look</li>
+                                        <li>Excellent heat rejection</li>
+                                        <li>99% UV protection</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="pricing-card">
+                                    <h4>Black Films</h4>
+                                    <div class="price">$10-18/sqft</div>
+                                    <ul class="pricing-features">
+                                        <li>Sleek appearance</li>
+                                        <li>Good privacy</li>
+                                        <li>Heat reduction</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="pricing-card">
+                                    <h4>Decorative Films</h4>
+                                    <div class="price">$15-25/sqft</div>
+                                    <ul class="pricing-features">
+                                        <li>Custom designs</li>
+                                        <li>Privacy solutions</li>
+                                        <li>UV protection</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="pricing-card">
+                                    <h4>Gold/Bronze Films</h4>
+                                    <div class="price">$12-20/sqft</div>
+                                    <ul class="pricing-features">
+                                        <li>Warm aesthetic</li>
+                                        <li>Heat rejection</li>
+                                        <li>Style options</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <h4>Standard Pricing</h4>
+                            <div class="advisory-box">
+                                <ul>
+                                    <li><strong>Per window:</strong> $50 (Standard size windows)</li>
+                                    <li><strong>Screen doors:</strong> $100 (Standard size)</li>
+                                    <li><strong>Per sqft:</strong> $10-18 (Depending on film type)</li>
+                                    <li><strong>Available shades:</strong> 5%, 20%, 40%</li>
+                                    <li><strong>Color options:</strong> Silver, Black, Gold, Bronze</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CTA Section -->
+            <div class="film-cta" id="contact">
+                <div class="film-cta-content">
+                    <h3>Ready to Choose Your Film?</h3>
+                    <p style="margin-bottom: 2rem; font-size: 1.1rem;">Schedule a consultation or book your tinting appointment today.</p>
+                    <a href="schedule.html" class="cta-button" style="background-color: var(--red); color: white; padding: 1rem 2.5rem; border-radius: 50px; text-decoration: none; font-weight: bold; display: inline-block;">
+                        <i class="fas fa-calendar-check"></i> Book Appointment
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Auto Tint Anywhere</h4>
+                <p>Professional window tinting services for automotive, residential and commercial applications in the Kansas City metropolitan area.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="films.html">Film Selection</a></li>
+                    <li><a href="schedule.html">Schedule</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+                <p><i class="fas fa-envelope"></i> info@autotintanywhere.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Kansas City, MO</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Business Hours</h4>
+                <p>By Appointment Only</p>
+                <p>Tuesday-Saturday: 6:00 PM</p>
+                <p>Sunday-Monday: 10:00 AM - 6:00 PM</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; <span id="current-year">2024</span> Auto Tint Anywhere. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script src="js/common.js"></script>
+    <script>
+        // Film page specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add animation to pricing cards
+            const pricingCards = document.querySelectorAll('.pricing-card');
+            pricingCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.classList.add('fade-in');
+            });
+        });
+    </script>
+</body>
+</html>

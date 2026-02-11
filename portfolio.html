@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View our portfolio of professional window tinting jobs. Automotive tinting examples in Kansas City.">
+    <title>Our Work | Auto Tint Anywhere Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/common.css">
+    <style>
+        /* PORTFOLIO PAGE SPECIFIC STYLES */
+        
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            padding: 5rem 1rem 3rem;
+            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('images/car15.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--white);
+            position: relative;
+        }
+        
+        .page-header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            animation: slideUp 0.8s ease;
+        }
+        
+        .page-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        /* Portfolio Container */
+        .portfolio-container {
+            padding: 3rem 1rem 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Portfolio Intro */
+        .portfolio-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            animation: fadeIn 1s ease;
+        }
+        
+        .portfolio-intro h2 {
+            font-size: 2.5rem;
+            color: var(--black);
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .portfolio-intro h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--red);
+            border-radius: 2px;
+        }
+        
+        .portfolio-intro p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+        
+        /* Stats Counter */
+        .portfolio-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem auto;
+            max-width: 800px;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--red);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        /* Gallery Grid */
+        .portfolio-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .portfolio-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            aspect-ratio: 4/3;
+            background: white;
+        }
+        
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.7), transparent);
+            color: var(--white);
+            padding: 2rem 1.5rem;
+            opacity: 0;
+            transition: var(--transition);
+            transform: translateY(20px);
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .portfolio-overlay h3 {
+            margin: 0;
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        /* View More Button */
+        .view-more {
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .view-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: linear-gradient(135deg, var(--red) 0%, #c0392b 100%);
+            color: var(--white);
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(231, 76, 60, 0.3);
+        }
+        
+        .view-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(231, 76, 60, 0.4);
+        }
+        
+        /* Featured Work Section */
+        .featured-work {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 5rem 1rem;
+            margin: 4rem 0;
+            border-radius: 20px;
+        }
+        
+        .featured-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .featured-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .featured-header h3 {
+            font-size: 2.2rem;
+            color: var(--black);
+            margin-bottom: 1rem;
+        }
+        
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .featured-item {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .featured-image {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .featured-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .featured-item:hover .featured-image img {
+            transform: scale(1.1);
+        }
+        
+        .featured-content {
+            padding: 1.5rem;
+        }
+        
+        .featured-content h4 {
+            font-size: 1.3rem;
+            color: var(--black);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Process Section */
+        .process-section {
+            padding: 5rem 1rem;
+            background: white;
+        }
+        
+        .process-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .process-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .process-header h3 {
+            font-size: 2.2rem;
+            color: var(--black);
+            margin-bottom: 1rem;
+        }
+        
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .process-step {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--red);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .process-step h4 {
+            font-size: 1.3rem;
+            color: var(--black);
+            margin-bottom: 1rem;
+        }
+        
+        /* CTA Section */
+        .portfolio-cta {
+            background: linear-gradient(135deg, var(--black) 0%, #333 100%);
+            color: var(--white);
+            padding: 5rem 1rem;
+            text-align: center;
+            border-radius: 20px;
+            margin-top: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .portfolio-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('images/pattern.png');
+            opacity: 0.1;
+        }
+        
+        .portfolio-cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .portfolio-cta h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Lightbox Styles */
+        .glightbox-container {
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .gslide-image {
+            border-radius: 10px;
+        }
+        
+        .gslide-title {
+            font-size: 1.5rem !important;
+            font-weight: 600 !important;
+            color: white !important;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .page-header {
+                background-attachment: scroll;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 4rem 1rem 2rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .portfolio-intro h2 {
+                font-size: 2rem;
+            }
+            
+            .portfolio-gallery {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+            
+            .portfolio-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .portfolio-gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .portfolio-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+            
+            .portfolio-intro h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Warranty Banner -->
+    <div class="warranty-banner">
+        <i class="fas fa-shield-alt"></i> LIFETIME WARRANTY ON ALL TINT JOBS
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="logo">
+            <a href="index.html"><img src="images/logo.png" alt="Auto Tint Anywhere"></a>
+        </div>
+        
+        <button class="menu-toggle" aria-label="Toggle menu">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="films.html">Film Selection</a></li>
+                <li><a href="schedule.html">Schedule</a></li>
+                <li><a href="portfolio.html" class="active">Portfolio</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="page-header-content">
+                <h1>Our Recent Work</h1>
+                <p>See examples of our professional window tinting services</p>
+            </div>
+        </section>
+
+        <div class="portfolio-container">
+            <!-- Portfolio Intro -->
+            <div class="portfolio-intro">
+                <h2>Automotive Tinting Gallery</h2>
+                <p>Browse through our collection of professionally tinted vehicles. We take pride in every job, ensuring clean lines, perfect adhesion, and customer satisfaction. Each vehicle is treated with the utmost care and precision.</p>
+            </div>
+            
+            <!-- Portfolio Stats -->
+            <div class="portfolio-stats">
+                <div class="stat-box">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Cars Tinted</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Satisfaction</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">Lifetime</div>
+                    <div class="stat-label">Warranty</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">5-Star</div>
+                    <div class="stat-label">Reviews</div>
+                </div>
+            </div>
+            
+            <!-- Gallery Grid -->
+            <div class="portfolio-gallery" id="portfolio-gallery">
+                <!-- Gallery items will be generated by JavaScript -->
+            </div>
+            
+            <!-- View More Button -->
+            <div class="view-more">
+                <button class="view-btn" id="load-more">
+                    <i class="fas fa-plus"></i> Load More Photos
+                </button>
+            </div>
+            
+            <!-- Featured Work Section -->
+            <section class="featured-work">
+                <div class="featured-container">
+                    <div class="featured-header">
+                        <h3>Featured Projects</h3>
+                        <p style="color: var(--gray); max-width: 600px; margin: 0 auto;">Some of our most recent and impressive tinting projects</p>
+                    </div>
+                    
+                    <div class="featured-grid">
+                        <div class="featured-item">
+                            <div class="featured-image">
+                                <img src="images/car5.jpg" alt="Luxury Car Tinting">
+                            </div>
+                            <div class="featured-content">
+                                <h4>Premium SUV Tinting</h4>
+                                <p style="color: var(--gray);">Full ceramic tint installation on luxury SUV with 20% darkness for optimal privacy and heat rejection.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="featured-item">
+                            <div class="featured-image">
+                                <img src="images/car12.jpg" alt="Sports Car Tinting">
+                            </div>
+                            <div class="featured-content">
+                                <h4>Sports Car Installation</h4>
+                                <p style="color: var(--gray);">Complete carbon film tint on high-performance vehicle with precise edge work and flawless finish.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="featured-item">
+                            <div class="featured-image">
+                                <img src="images/car20.jpg" alt="Truck Tinting">
+                            </div>
+                            <div class="featured-content">
+                                <h4>Full-Size Truck Tint</h4>
+                                <p style="color: var(--gray);">Professional tint job on work truck with 35% legal tint for daytime visibility and UV protection.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Process Section -->
+            <section class="process-section">
+                <div class="process-container">
+                    <div class="process-header">
+                        <h3>Our Tinting Process</h3>
+                        <p style="color: var(--gray); max-width: 600px; margin: 0 auto;">We follow a meticulous process to ensure perfect results every time</p>
+                    </div>
+                    
+                    <div class="process-steps">
+                        <div class="process-step">
+                            <div class="step-number">1</div>
+                            <h4>Consultation</h4>
+                            <p style="color: var(--gray);">We discuss your needs, vehicle type, and film options to recommend the perfect solution.</p>
+                        </div>
+                        
+                        <div class="process-step">
+                            <div class="step-number">2</div>
+                            <h4>Preparation</h4>
+                            <p style="color: var(--gray);">Windows are thoroughly cleaned and prepped to ensure perfect adhesion and no contaminants.</p>
+                        </div>
+                        
+                        <div class="process-step">
+                            <div class="step-number">3</div>
+                            <h4>Precision Cutting</h4>
+                            <p style="color: var(--gray);">Film is precision-cut to your vehicle's exact window specifications for a perfect fit.</p>
+                        </div>
+                        
+                        <div class="process-step">
+                            <div class="step-number">4</div>
+                            <h4>Installation</h4>
+                            <p style="color: var(--gray);">Professional installation with careful attention to detail, ensuring no bubbles or imperfections.</p>
+                        </div>
+                        
+                        <div class="process-step">
+                            <div class="step-number">5</div>
+                            <h4>Quality Check</h4>
+                            <p style="color: var(--gray);">Every installation undergoes thorough quality inspection before delivery to customer.</p>
+                        </div>
+                        
+                        <div class="process-step">
+                            <div class="step-number">6</div>
+                            <h4>Final Review</h4>
+                            <p style="color: var(--gray);">We review the finished work with you and provide care instructions for your new tint.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- CTA Section -->
+            <div class="portfolio-cta" id="contact">
+                <div class="portfolio-cta-content">
+                    <h3>Ready for Your Transformation?</h3>
+                    <p style="margin-bottom: 2rem; font-size: 1.2rem;">See the difference professional window tinting can make for your vehicle.</p>
+                    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                        <a href="schedule.html" class="view-btn">
+                            <i class="fas fa-calendar-check"></i> Book Appointment
+                        </a>
+                        <a href="films.html" class="view-btn" style="background: transparent; border: 2px solid white;">
+                            <i class="fas fa-film"></i> View Films
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Auto Tint Anywhere</h4>
+                <p>Professional window tinting services for automotive, residential and commercial applications in the Kansas City metropolitan area.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="films.html">Film Selection</a></li>
+                    <li><a href="schedule.html">Schedule</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+                <p><i class="fas fa-envelope"></i> info@autotintanywhere.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Kansas City, MO</p>
+                <p><i class="fas fa-clock"></i> By Appointment Only</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Service Areas</h4>
+                <p>Serving all of Kansas City and surrounding areas. We come to you anywhere in the metro area for your convenience.</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; <span id="current-year">2024</span> Auto Tint Anywhere. All rights reserved. | Professional Window Tinting Services</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <!-- GLightbox for Portfolio -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+    <script src="https://cdn.jsdelivr.net/gh/mcstudios/glightbox/dist/js/glightbox.min.js"></script>
+
+    <!-- JavaScript -->
+    <script src="js/common.js"></script>
+    <script>
+        // PORTFOLIO PAGE SPECIFIC JAVASCRIPT
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Generate portfolio items - SIMPLIFIED as per client request
+            const gallery = document.getElementById('portfolio-gallery');
+            const loadMoreBtn = document.getElementById('load-more');
+            let currentIndex = 0;
+            const itemsPerLoad = 12;
+            const totalImages = 64; // You have 64 car images
+            
+            // Simple descriptions (no percentages or technical details)
+            const simpleDescriptions = [
+                "Professional Automotive Tinting",
+                "Clean Window Tint Installation",
+                "Premium Tint Job - Kansas City",
+                "Expert Tinting Service",
+                "Quality Window Tint Work",
+                "Professional Finish",
+                "Sleek Tint Application",
+                "Perfect Tint Lines",
+                "Flawless Installation",
+                "Expert Craftsmanship",
+                "Mobile Tinting Service",
+                "Lifetime Warranty Work"
+            ];
+            
+            // Vehicle types for variety
+            const vehicleTypes = [
+                "SUV", "Truck", "Sedan", "Coupe", "Sports Car", "Luxury Vehicle",
+                "Compact Car", "Hatchback", "Minivan", "Electric Vehicle"
+            ];
+            
+            function loadPortfolioItems(startIndex, count) {
+                for (let i = startIndex; i < startIndex + count && i < totalImages; i++) {
+                    const imgNum = i + 1; // Images are 1-indexed
+                    const description = simpleDescriptions[Math.floor(Math.random() * simpleDescriptions.length)];
+                    const vehicleType = vehicleTypes[Math.floor(Math.random() * vehicleTypes.length)];
+                    
+                    gallery.innerHTML += `
+                        <a href="images/car${imgNum}.jpg" class="portfolio-item glightbox" 
+                           data-gallery="gallery1" 
+                           data-title="${description}"
+                           data-description="${vehicleType} - Professionally tinted in Kansas City">
+                            <img src="images/car${imgNum}.jpg" alt="Professional Window Tinting Example ${imgNum}">
+                            <div class="portfolio-overlay">
+                                <h3>${description}</h3>
+                            </div>
+                        </a>
+                    `;
+                }
+                
+                currentIndex += count;
+                
+                // Update button text or hide if all images loaded
+                if (currentIndex >= totalImages) {
+                    loadMoreBtn.style.display = 'none';
+                } else {
+                    loadMoreBtn.innerHTML = `<i class="fas fa-plus"></i> Load More Photos (${totalImages - currentIndex} remaining)`;
+                }
+                
+                // Reinitialize GLightbox for new items
+                initGLightbox();
+            }
+            
+            function initGLightbox() {
+                const lightbox = GLightbox({
+                    selector: '.glightbox',
+                    touchNavigation: true,
+                    loop: true,
+                    autoplayVideos: false,
+                    openEffect: 'zoom',
+                    closeEffect: 'fade',
+                    slideEffect: 'slide',
+                    moreText: 'See more',
+                    moreLength: 60,
+                    zoomable: true,
+                    draggable: true,
+                    cssEffects: true
+                });
+            }
+            
+            // Load initial items
+            loadPortfolioItems(0, itemsPerLoad);
+            
+            // Load more button click
+            loadMoreBtn.addEventListener('click', () => {
+                loadPortfolioItems(currentIndex, itemsPerLoad);
+            });
+            
+            // Animate stats counter
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => {
+                const finalValue = stat.textContent;
+                let startValue = 0;
+                const duration = 2000;
+                
+                // Check if it's a number
+                if (finalValue.includes('+')) {
+                    const numValue = parseInt(finalValue);
+                    if (!isNaN(numValue)) {
+                        const increment = numValue / (duration / 16);
+                        
+                        const timer = setInterval(() => {
+                            startValue += increment;
+                            if (startValue >= numValue) {
+                                stat.textContent = finalValue;
+                                clearInterval(timer);
+                            } else {
+                                stat.textContent = Math.floor(startValue) + '+';
+                            }
+                        }, 16);
+                    }
+                } else if (finalValue === 'Lifetime' || finalValue === '5-Star' || finalValue === '100%') {
+                    // For text stats, just fade in
+                    stat.style.opacity = '0';
+                    setTimeout(() => {
+                        stat.style.transition = 'opacity 1s ease';
+                        stat.style.opacity = '1';
+                    }, 500);
+                }
+            });
+            
+            // Animate process steps on scroll
+            const observerOptions = {
+                threshold: 0.2,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe process steps
+            document.querySelectorAll('.process-step').forEach(step => {
+                step.style.opacity = '0';
+                step.style.transform = 'translateY(20px)';
+                step.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(step);
+            });
+            
+            // Observe featured items
+            document.querySelectorAll('.featured-item').forEach(item => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+                item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(item);
+            });
+        });
+    </script>
+</body>
+</html>

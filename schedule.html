@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Schedule your professional window tinting appointment with Auto Tint Anywhere. We come to you in Kansas City.">
+    <title>Schedule Appointment | Auto Tint Anywhere</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/common.css">
+    <style>
+        /* SCHEDULING PAGE SPECIFIC STYLES */
+        
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            padding: 5rem 1rem 3rem;
+            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('images/car8.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--white);
+            position: relative;
+        }
+        
+        .page-header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            animation: slideUp 0.8s ease;
+        }
+        
+        .page-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        /* Booking Container */
+        .booking-container {
+            padding: 2rem 1rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Booking Steps */
+        .booking-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-bottom: 3rem;
+            padding: 0 1rem;
+        }
+        
+        .booking-steps::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: #eee;
+            z-index: 1;
+        }
+        
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            width: 25%;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #eee;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            transition: var(--transition);
+            border: 3px solid white;
+        }
+        
+        .step.active .step-number {
+            background-color: var(--red);
+            color: var(--white);
+            transform: scale(1.1);
+            box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.2);
+        }
+        
+        .step.completed .step-number {
+            background-color: var(--red);
+            color: var(--white);
+        }
+        
+        .step.completed .step-number::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+        }
+        
+        .step-label {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--gray);
+            text-align: center;
+        }
+        
+        .step.active .step-label {
+            color: var(--black);
+            font-weight: 600;
+        }
+        
+        .step.completed .step-label {
+            color: var(--black);
+            font-weight: 600;
+        }
+        
+        /* Service Selection */
+        .service-selection {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .service-selection h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.6rem;
+            color: var(--black);
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+        
+        .service-selection h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--red);
+            border-radius: 2px;
+        }
+        
+        .service-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .service-option {
+            padding: 1.8rem;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            background: white;
+        }
+        
+        .service-option:hover {
+            border-color: var(--red);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .service-option.selected {
+            border-color: var(--red);
+            background-color: rgba(231, 76, 60, 0.05);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(231, 76, 60, 0.1);
+        }
+        
+        .service-option h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: var(--black);
+        }
+        
+        .service-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--red);
+            margin-bottom: 0.5rem;
+        }
+        
+        .service-time {
+            font-size: 0.9rem;
+            color: var(--gray);
+            font-weight: 500;
+            background: rgba(0,0,0,0.05);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        
+        /* Calendar Section */
+        .calendar-section {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .month-nav {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .month-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: var(--light-gray);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: var(--gray);
+        }
+        
+        .month-btn:hover {
+            background-color: var(--red);
+            color: var(--white);
+        }
+        
+        .current-month {
+            font-size: 1.5rem;
+            font-weight: 600;
+            min-width: 200px;
+            text-align: center;
+            color: var(--black);
+        }
+        
+        .timezone-info {
+            font-size: 0.9rem;
+            color: var(--gray);
+            background: rgba(0,0,0,0.05);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .day-header {
+            text-align: center;
+            font-weight: bold;
+            padding: 1.2rem 0.5rem;
+            color: var(--black);
+            font-size: 1.1rem;
+            background: rgba(0,0,0,0.02);
+            border-radius: 5px;
+        }
+        
+        .calendar-day {
+            text-align: center;
+            padding: 1.2rem 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            border: 2px solid transparent;
+            font-size: 1.1rem;
+            background: white;
+        }
+        
+        .calendar-day:hover:not(.disabled):not(.unavailable) {
+            background-color: rgba(231, 76, 60, 0.1);
+            border-color: rgba(231, 76, 60, 0.3);
+        }
+        
+        .calendar-day.selected {
+            background-color: var(--red);
+            color: var(--white);
+            border-color: var(--red);
+            font-weight: bold;
+            transform: scale(1.05);
+        }
+        
+        .calendar-day.disabled {
+            color: #ccc;
+            cursor: not-allowed;
+            background-color: var(--light-gray);
+            opacity: 0.5;
+        }
+        
+        .calendar-day.today {
+            background-color: rgba(231, 76, 60, 0.1);
+            font-weight: bold;
+            border: 2px solid var(--red);
+        }
+        
+        .calendar-day.unavailable {
+            color: #ccc;
+            cursor: not-allowed;
+            background-color: #f8d7da;
+            opacity: 0.6;
+        }
+        
+        .calendar-day .date {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+        
+        /* Time Slots */
+        .time-slots {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .time-slots h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.6rem;
+            color: var(--black);
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+        
+        .time-slots h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--red);
+            border-radius: 2px;
+        }
+        
+        .time-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+        
+        .time-slot {
+            padding: 1.2rem;
+            text-align: center;
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            font-size: 1.1rem;
+            border: 2px solid transparent;
+        }
+        
+        .time-slot:hover:not(.unavailable) {
+            background-color: rgba(231, 76, 60, 0.1);
+            border-color: rgba(231, 76, 60, 0.3);
+        }
+        
+        .time-slot.selected {
+            background-color: var(--red);
+            color: var(--white);
+            font-weight: bold;
+            border-color: var(--red);
+            transform: scale(1.05);
+        }
+        
+        .time-slot.unavailable {
+            background-color: #f8d7da;
+            color: #721c24;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        
+        /* Booking Form */
+        .booking-form {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .booking-form h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            color: var(--black);
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+        
+        .booking-form h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--red);
+            border-radius: 2px;
+        }
+        
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+            color: var(--black);
+            font-size: 1.1rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 1.2rem;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+            font-size: 1.1rem;
+            background: white;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--red);
+            box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.2);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        .required-field::after {
+            content: ' *';
+            color: var(--red);
+        }
+        
+        textarea.form-control {
+            min-height: 140px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--red) 0%, #c0392b 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 10px 30px rgba(231, 76, 60, 0.3);
+        }
+        
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(231, 76, 60, 0.4);
+        }
+        
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        /* Booking Preview */
+        .booking-preview {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--red);
+        }
+        
+        .booking-preview h4 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--black);
+        }
+        
+        .booking-preview-item {
+            display: flex;
+            margin-bottom: 1.2rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .booking-preview-label {
+            font-weight: bold;
+            min-width: 180px;
+            color: var(--black);
+            font-size: 1.1rem;
+        }
+        
+        /* Payment Options */
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .payment-option {
+            padding: 2rem;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            background: white;
+        }
+        
+        .payment-option.selected {
+            border-color: var(--red);
+            background-color: rgba(231, 76, 60, 0.05);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(231, 76, 60, 0.1);
+        }
+        
+        .payment-option i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--gray);
+        }
+        
+        .payment-option.selected i {
+            color: var(--red);
+        }
+        
+        .deposit-note {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, rgba(52, 152, 219, 0.05) 100%);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            border-left: 4px solid #3498db;
+        }
+        
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+            margin: 2rem 0;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .success-message i {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Business Hours Info */
+        .business-hours {
+            background: rgba(0,0,0,0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--black);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            
+            .booking-steps {
+                flex-wrap: wrap;
+                gap: 2rem;
+            }
+            
+            .booking-steps::before {
+                display: none;
+            }
+            
+            .step {
+                width: calc(50% - 1rem);
+            }
+            
+            .service-options {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .page-header {
+                background-attachment: scroll;
+                padding: 4rem 1rem 2rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .calendar-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .timezone-info {
+                align-self: flex-end;
+            }
+            
+            .time-options {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            }
+            
+            .step {
+                width: 100%;
+            }
+            
+            .booking-preview-item {
+                flex-direction: column;
+            }
+            
+            .booking-preview-label {
+                min-width: auto;
+                margin-bottom: 0.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .day-header {
+                padding: 0.8rem 0.2rem;
+                font-size: 0.9rem;
+            }
+            
+            .calendar-day {
+                padding: 0.8rem 0.2rem;
+                font-size: 0.9rem;
+            }
+            
+            .calendar-day .date {
+                font-size: 1rem;
+            }
+            
+            .time-slot {
+                padding: 1rem;
+                font-size: 1rem;
+            }
+            
+            .payment-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .service-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .service-selection,
+            .calendar-section,
+            .time-slots,
+            .booking-form {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Warranty Banner -->
+    <div class="warranty-banner">
+        <i class="fas fa-shield-alt"></i> LIFETIME WARRANTY ON ALL TINT JOBS
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="logo">
+            <a href="index.html"><img src="images/logo.png" alt="Auto Tint Anywhere"></a>
+        </div>
+        
+        <button class="menu-toggle" aria-label="Toggle menu">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="films.html">Film Selection</a></li>
+                <li><a href="schedule.html" class="active">Schedule</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="page-header-content">
+                <h1>Schedule Your Appointment</h1>
+                <p>We come to you anywhere in the Kansas City metropolitan area</p>
+            </div>
+        </section>
+
+        <div class="booking-container">
+            <!-- Business Hours Info -->
+            <div class="business-hours">
+                <h4 style="color: var(--black); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-clock"></i> Our Business Hours
+                </h4>
+                <p style="margin: 0; font-weight: 500;">Tuesday-Saturday: 6:00 PM | Sunday-Monday: 10:00 AM - 6:00 PM</p>
+            </div>
+            
+            <!-- Booking Steps -->
+            <div class="booking-steps">
+                <div class="step active">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Select Services</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Choose Date</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Select Time</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Your Details</div>
+                </div>
+            </div>
+            
+            <!-- Service Selection -->
+            <div class="service-selection">
+                <h3>Select Your Services</h3>
+                <p style="margin-bottom: 1.5rem; color: var(--gray);">You can select multiple services. Click on each service to select/deselect.</p>
+                
+                <div class="service-options">
+                    <div class="service-option" data-service="front" data-price="80" data-time="1">
+                        <h4>Front 2 Windows</h4>
+                        <div class="service-price">$80</div>
+                        <div class="service-time">1 hour</div>
+                        <small style="display: block; margin-top: 0.5rem; color: var(--gray);">Most popular</small>
+                    </div>
+                    
+                    <div class="service-option" data-service="full" data-price="200" data-time="2">
+                        <h4>Full Car</h4>
+                        <div class="service-price">$200</div>
+                        <div class="service-time">2 hours</div>
+                        <small style="display: block; margin-top: 0.5rem; color: var(--gray);">4 doors + back glass</small>
+                    </div>
+                    
+                    <div class="service-option" data-service="suv" data-price="250" data-time="2">
+                        <h4>SUV/Truck</h4>
+                        <div class="service-price">$250</div>
+                        <div class="service-time">2-3 hours</div>
+                        <small style="display: block; margin-top: 0.5rem; color: var(--gray);">Larger vehicles</small>
+                    </div>
+                    
+                    <div class="service-option" data-service="windshield" data-price="150" data-time="1">
+                        <h4>Windshield</h4>
+                        <div class="service-price">$150</div>
+                        <div class="service-time">1 hour</div>
+                        <small style="display: block; margin-top: 0.5rem; color: var(--gray);">Heat reduction</small>
+                    </div>
+                    
+                    <div class="service-option" data-service="brow" data-price="40" data-time="0.5">
+                        <h4>Brow/Strip</h4>
+                        <div class="service-price">$40</div>
+                        <div class="service-time">30 min</div>
+                        <small style="display: block; margin-top: 0.5rem; color: var(--gray);">Sun visor</small>
+                    </div>
+                    
+                    <div class="service-option" data-service="custom" data-price="0" data-time="1">
+                        <h4>Custom Request</h4>
+                        <div class="service-price">Quote</div>
+                        <div class="service-time">Varies</div>
+                        <small style="display: block; margin-top: 0.5rem; color: var(--gray);">Special projects</small>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="film-type">Select Film Type</label>
+                        <select id="film-type" class="form-control">
+                            <option value="carbon">Carbon Film (Standard Price)</option>
+                            <option value="ceramic">Ceramic Film (Double Price - 70-80% Heat Rejection)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tint-percentage">Tint Darkness</label>
+                        <select id="tint-percentage" class="form-control">
+                            <option value="5">5% (Limo - Darkest)</option>
+                            <option value="20">20% (Somewhat Dark)</option>
+                            <option value="35" selected>35% (Light - Legal in MO/KS)</option>
+                            <option value="50">50% (Super Light)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Date Selection -->
+            <div class="calendar-section">
+                <div class="calendar-header">
+                    <div class="month-nav">
+                        <button class="month-btn" id="prev-month"><i class="fas fa-chevron-left"></i></button>
+                        <div class="current-month" id="current-month">Loading...</div>
+                        <button class="month-btn" id="next-month"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="timezone-info">Kansas City Time (Central Time)</div>
+                </div>
+                
+                <div class="calendar-grid" id="calendar-grid">
+                    <!-- Calendar generated by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Time Selection -->
+            <div class="time-slots">
+                <h3>Available Time Slots</h3>
+                <div class="time-options" id="time-slots">
+                    <!-- Time slots generated by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Booking Preview -->
+            <div class="booking-preview">
+                <h4><i class="fas fa-receipt"></i> Appointment Summary</h4>
+                <div class="booking-preview-item">
+                    <div class="booking-preview-label">Selected Services:</div>
+                    <div id="preview-services" style="color: var(--gray);">None selected</div>
+                </div>
+                <div class="booking-preview-item">
+                    <div class="booking-preview-label">Film Type:</div>
+                    <div id="preview-film">Carbon</div>
+                </div>
+                <div class="booking-preview-item">
+                    <div class="booking-preview-label">Tint Darkness:</div>
+                    <div id="preview-percentage">35%</div>
+                </div>
+                <div class="booking-preview-item">
+                    <div class="booking-preview-label">Total Time:</div>
+                    <div id="preview-time">0 hours</div>
+                </div>
+                <div class="booking-preview-item">
+                    <div class="booking-preview-label">Estimated Cost:</div>
+                    <div id="preview-cost" style="font-size: 1.3rem; font-weight: bold; color: var(--red);">$0</div>
+                </div>
+            </div>
+            
+            <!-- Success Message (Hidden by default) -->
+            <div class="success-message" id="success-message">
+                <i class="fas fa-check-circle"></i>
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">Appointment Booked Successfully!</h3>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem;">We'll contact you shortly to confirm your appointment details.</p>
+                <a href="index.html" style="background: white; color: var(--red); padding: 1rem 2rem; border-radius: 50px; text-decoration: none; font-weight: bold; display: inline-block;">
+                    Return to Home
+                </a>
+            </div>
+            
+            <!-- Booking Form -->
+            <div class="booking-form" id="booking-form">
+                <h3>Your Information</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name" class="required-field">Full Name</label>
+                        <input type="text" id="name" class="form-control" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone" class="required-field">Phone Number</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="(123) 456-7890" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email" class="required-field">Email Address</label>
+                        <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address" class="required-field">Service Address</label>
+                        <input type="text" id="address" class="form-control" placeholder="123 Main St, Kansas City, MO" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="vehicle-year" class="required-field">Vehicle Year</label>
+                        <input type="number" id="vehicle-year" class="form-control" placeholder="2023" min="1900" max="2025" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="vehicle-make" class="required-field">Vehicle Make</label>
+                        <input type="text" id="vehicle-make" class="form-control" placeholder="Honda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="vehicle-model" class="required-field">Vehicle Model</label>
+                        <input type="text" id="vehicle-model" class="form-control" placeholder="Accord" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes">Additional Notes / Special Instructions</label>
+                    <textarea id="notes" class="form-control" rows="4" placeholder="Any special requests, quarter windows needed, specific concerns, etc..."></textarea>
+                </div>
+                
+                <h4 style="margin-top: 2.5rem;">Payment Options</h4>
+                <div class="deposit-note">
+                    <p style="margin: 0; font-weight: 500;"><i class="fas fa-info-circle"></i> <strong>Important:</strong> All appointments require a minimum $20 deposit (applied to your final balance). You can pay in full now or just the deposit.</p>
+                </div>
+                
+                <div class="payment-options">
+                    <div class="payment-option" data-payment="deposit">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <div style="font-weight: bold;">$20 Deposit Only</div>
+                        <small style="color: var(--gray);">Pay rest at appointment</small>
+                    </div>
+                    <div class="payment-option selected" data-payment="full">
+                        <i class="fas fa-credit-card"></i>
+                        <div style="font-weight: bold;">Pay in Full</div>
+                        <small style="color: var(--gray);">Complete payment now</small>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submit-booking" disabled>
+                    <i class="fas fa-calendar-check"></i> Confirm Appointment & Pay
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Auto Tint Anywhere</h4>
+                <p>Professional mobile window tinting services for automotive, residential and commercial applications in the Kansas City metropolitan area.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="films.html">Film Selection</a></li>
+                    <li><a href="schedule.html">Schedule</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+                <p><i class="fas fa-envelope"></i> info@autotintanywhere.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Kansas City, MO</p>
+                <p><i class="fas fa-clock"></i> By Appointment Only</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Business Hours</h4>
+                <p>Tuesday-Saturday: 6:00 PM</p>
+                <p>Sunday-Monday: 10:00 AM - 6:00 PM</p>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: rgba(255,255,255,0.7);">We come to you - no shop visits needed!</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; <span id="current-year">2024</span> Auto Tint Anywhere. All rights reserved. | Professional Window Tinting Services</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script src="js/common.js"></script>
+    <script src="js/schedule.js"></script>
+</body>
+</html>
